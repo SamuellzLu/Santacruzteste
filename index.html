@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Santa Cruz Notícias — Notícias com ritmo</title>
+  <meta name="description" content="Blog de notícias leve, responsivo e com animações fluidas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --card: #0f151c;
+      --muted: #99a4b3;
+      --text: #e9eef6;
+      --brand: #ff2e63;
+      --brand-2: #2ec4ff;
+      --accent: #12ffb0;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg: #f7f9fc;
+        --card: #ffffff;
+        --muted: #5b6572;
+        --text: #141922;
+        --brand: #e11d48;
+        --brand-2: #0086ff;
+        --accent: #06c167;
+        --shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(255,46,99,.08), transparent 60%),
+                  radial-gradient(1200px 600px at 0% 20%, rgba(46,196,255,.08), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+   
+    .container{max-width:1200px;margin-inline:auto;padding:24px}
+    .hide-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+    .chip{display:inline-flex;gap:8px;align-items:center;border-radius:99px;padding:.35rem .75rem;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.06)); border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow)}
+
+    
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(10,14,20,.65);backdrop-filter:saturate(160%) blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+    .brand .logo{width:34px;height:34px;border-radius:10px;background: conic-gradient(from 90deg, var(--brand), var(--brand-2), var(--accent), var(--brand));box-shadow:0 6px 18px rgba(255,46,99,.25)}
+    .menu{display:flex;gap:14px;flex-wrap:wrap}
+    .menu a{color:var(--text);text-decoration:none;padding:.6rem .9rem;border-radius:12px;opacity:.9;border:1px solid transparent}
+    .menu a:hover{opacity:1;border-color:rgba(255,255,255,.12);transform:translateY(-1px)}
+
+    
+    .ticker-wrap{overflow:hidden;border-block:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+    .ticker{display:flex;gap:40px;padding-block:10px;animation: ticker 28s linear infinite}
+    .ticker span{white-space:nowrap}
+    .bullet{display:inline-block;width:6px;height:6px;background:var(--brand);border-radius:50%;margin-inline:12px 8px;box-shadow:0 0 0 6px rgba(255,46,99,.12)}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    
+    .hero{position:relative;min-height:48svh;display:grid;place-items:center;background:
+      linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+      url('https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=2000&auto=format&fit=crop') center/cover fixed; 
+      border-bottom:1px solid rgba(255,255,255,.08)}
+    .hero-inner{padding:60px 24px;text-align:center}
+    .hero h1{margin:0;font-size: clamp(2rem, 4vw + .5rem, 3.2rem);line-height:1.1}
+    .hero p{margin:.75rem auto 0;max-width:720px;opacity:.88}
+    .cta{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:.85rem 1.1rem;border-radius:14px;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:white;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+    .cta:hover{transform:translateY(-1.5px)}
+
+    
+    .grid{display:grid;gap:20px;grid-template-columns: 1.3fr .7fr}
+    @media (max-width: 980px){.grid{grid-template-columns:1fr}}
+
+    .lead{display:grid;grid-template-columns:1fr;gap:18px}
+    .lead-item{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+    .lead-item img{width:100%;height:300px;object-fit:cover;display:block;filter:saturate(1.05)}
+    .lead-body{padding:18px}
+    .lead-title{font-weight:800;font-size:1.35rem;margin:4px 0 6px}
+    .lead-desc{opacity:.9}
+    .lead-meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:.9rem;margin-top:10px}
+    .lead-meta .dot{width:6px;height:6px;background:var(--brand-2);border-radius:50%}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width: 1100px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 680px){.cards{grid-template-columns:1fr}}
+    .card{position:relative;overflow:hidden;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.08);transition: transform .25s ease, box-shadow .25s ease}
+    .card:hover{transform: translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+    .card::after{content:"";position:absolute;inset:auto 0 0; height:4px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--accent));opacity:.8;transform:translateY(4px);transition:transform .3s}
+    .card:hover::after{transform:translateY(0)}
+    .thumb{height:160px;background:#111 url('https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=1600&auto=format&fit=crop') center/cover}
+    .card-body{padding:14px 16px}
+    .kicker{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-2);font-weight:700}
+    .title{margin:.35rem 0;font-weight:800}
+    .excerpt{color:var(--muted);font-size:.98rem}
+    .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem;margin-top:10px}
+
+    
+    .side{display:flex;flex-direction:column;gap:18px}
+    .panel{border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+    .panel h3{margin:0;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .panel .content{padding:14px 18px}
+
+    .trend{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+    .trend:last-child{border-bottom:none}
+    .trend .num{font-weight:800;font-size:1.2rem;color:var(--brand)}
+    .trend img{width:80px;height:60px;object-fit:cover;border-radius:10px}
+
+    .tags{display:flex;flex-wrap:wrap;gap:10px}
+    .tag{border:1px solid rgba(255,255,255,.12);padding:.45rem .7rem;border-radius:999px;color:var(--muted)}
+    .tag:hover{border-color:var(--brand);color:var(--text)}
+
+    
+    footer{margin-top:40px;border-top:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,transparent,rgba(255,255,255,.03));}
+    .foot{display:grid;gap:20px;grid-template-columns:2fr 1fr 1fr}
+    @media (max-width: 980px){.foot{grid-template-columns:1fr}}
+    .foot a{color:var(--muted);text-decoration:none}
+    .foot a:hover{color:var(--text)}
+
+    
+    .shimmer{position:relative;overflow:hidden}
+    .shimmer::before{content:"";position:absolute;inset:0;transform:translateX(-100%);
+      background:linear-gradient(120deg, transparent, rgba(255,255,255,.08), transparent);
+      animation: shine 1.6s infinite}
+    @keyframes shine{to{transform:translateX(100%)}}
+
+    /* ====== micro interações ====== */
+    .floaty{position:fixed;right:22px;bottom:22px;padding:.85rem 1rem;border-radius:14px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;box-shadow:var(--shadow);
+      animation: pop 1s ease both, bob 3.2s ease-in-out infinite}
+    @keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+    /* ====== scroll reveal (gatilho por :has de âncora) ====== */
+    :target .reveal{opacity:1;transform:none}
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span><span>Santa Cruz Notícias</span></a>
+      <nav class="menu" aria-label="principal">
+        <a href="#ultimas">Últimas</a>
+        <a href="#brasil">Brasil</a>
+        <a href="#mundo">Mundo</a>
+        <a href="#esportes">Esportes</a>
+        <a href="#tech">RioGrandeDoNorte</a>
+        <a href="#cultura">Cultura</a>
+      </nav>
+    </div>
+    <div class="ticker-wrap" aria-label="manchetes em rolagem">
+      <div class="ticker">
+        <span><span class="bullet"></span>Ao vivo: acompanhe a cobertura em tempo real.</span>
+        <span><span class="bullet"></span>Inflação recua e mercado reage com alta.</span>
+        <span><span class="bullet"></span>Final do campeonato reúne milhares de torcedores.</span>
+        <span><span class="bullet"></span>Lançamento de smartphone promete balançar o setor.</span>
+        <span><span class="bullet"></span>Frente fria muda o tempo no Sul e Sudeste.</span>
+        
+        <span><span class="bullet"></span>Ao vivo: acompanhe a cobertura em tempo real.</span>
+        <span><span class="bullet"></span>Inflação recua e mercado reage com alta.</span>
+        <span><span class="bullet"></span>Final do campeonato reúne milhares de torcedores.</span>
+        <span><span class="bullet"></span>Lançamento de smartphone promete balançar o setor.</span>
+        <span><span class="bullet"></span>Frente fria muda o tempo no Sul e Sudeste.</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner container">
+      <div class="chip" aria-hidden="true">🗞️ Edição de hoje • <strong>NovaHora</strong></div>
+      <h1>Notícias com design leve, rápido e diferente do comum</h1>
+      <p>Um layout inspirado no padrão de grandes portais, mas com personalidade própria, microanimações suaves e foco total em leitura confortável.</p>
+      <a class="cta" href="#ultimas">Ver últimas notícias →</a>
+    </div>
+  </section>
+
+  <main class="container" id="ultimas">
+    <div class="grid">
+      
+      <div class="lead">
+        <article class="lead-item reveal" id="brasil">
+          <img src="https://images.unsplash.com/photo-1520975961571-5644b0f43acc?q=80&w=1600&auto=format&fit=crop" alt="Vista aérea de uma cidade ao amanhecer">
+          <div class="lead-body">
+            <div class="kicker">Brasil</div>
+            <h2 class="lead-title">Governo anuncia pacote de obras e promete acelerar entregas</h2>
+            <p class="lead-desc">Medidas visam destravar investimentos em infraestrutura e incluir novos projetos de mobilidade urbana nas capitais.</p>
+            <div class="lead-meta"><span class="dot" aria-hidden="true"></span><span>há 12 min</span> • <span>Política</span></div>
+          </div>
+        </article>
+
+        <article class="lead-item reveal" id="mundo">
+          <img src="https://images.unsplash.com/photo-1451185820043-4f1cc7c27030?q=80&w=1600&auto=format&fit=crop" alt="Satélite em órbita terrestre">
+          <div class="lead-body">
+            <div class="kicker">Mundo</div>
+            <h2 class="lead-title">Satélite brasileiro inicia operação e amplia cobertura de dados</h2>
+            <p class="lead-desc">Tecnologia deve beneficiar áreas remotas com internet mais rápida e estável, segundo especialistas.</p>
+            <div class="lead-meta"><span class="dot" aria-hidden="true"></span><span>há 35 min</span> • <span>Ciência</span></div>
+          </div>
+        </article>
+
+        <section class="cards" aria-label="mais notícias" id="tech">
+          <article class="card">
+            <div class="thumb" role="img" aria-label="Placa-mãe iluminada"></div>
+            <div class="card-body">
+              <div class="kicker">Tecnologia</div>
+              <h3 class="title">Novo chip móvel traz salto de desempenho e eficiência</h3>
+              <p class="excerpt">Fabricantes prometem baterias que duram mais um dia inteiro sem recarga em uso intenso.</p>
+              <div class="meta">há 1h • Mercado</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=1600&auto=format&fit=crop')" role="img" aria-label="Quadra esportiva"></div>
+            <div class="card-body">
+              <div class="kicker">Esportes</div>
+              <h3 class="title">Clássico termina empatado e decisão vai para jogo de volta</h3>
+              <p class="excerpt">Times apostam na força da torcida para buscar a classificação na próxima semana.</p>
+              <div class="meta">há 2h • Futebol</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=1600&auto=format&fit=crop')" role="img" aria-label="Microfone em palco"></div>
+            <div class="card-body">
+              <div class="kicker">Cultura</div>
+              <h3 class="title">Festival confirma atrações internacionais e esgota ingressos</h3>
+              <p class="excerpt">Organização divulga mapa do evento e reforça esquema especial de transporte.</p>
+              <div class="meta">há 3h • Música</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1600&auto=format&fit=crop')" role="img" aria-label="Pratos coloridos"></div>
+            <div class="card-body">
+              <div class="kicker">Cotidiano</div>
+              <h3 class="title">Feira gastronômica reúne chefs e receitas do país inteiro</h3>
+              <p class="excerpt">Edição deste ano aposta em ingredientes regionais e pratos sustentáveis.</p>
+              <div class="meta">há 4h • Cidades</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1541976590-713941681591?q=80&w=1600&auto=format&fit=crop')" role="img" aria-label="Gráficos de bolsa"></div>
+            <div class="card-body">
+              <div class="kicker">Economia</div>
+              <h3 class="title">Bolsa sobe e dólar recua com dados positivos</h3>
+              <p class="excerpt">Analistas veem espaço para corte de juros, mas alertam para cautela.</p>
+              <div class="meta">há 4h • Mercados</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1487955712904-883ba6eb8556?q=80&w=1600&auto=format&fit=crop')" role="img" aria-label="Prédio moderno"></div>
+            <div class="card-body">
+              <div class="kicker">Mundo</div>
+              <h3 class="title">Cidades testam soluções para reduzir emissões</h3>
+              <p class="excerpt">Planejamento urbano integrado é apontado como principal desafio para os próximos anos.</p>
+              <div class="meta">há 5h • Meio ambiente</div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="side" aria-label="barra lateral">
+        <section class="panel">
+          <h3>Em alta hoje</h3>
+          <div class="content">
+            <article class="trend">
+              <span class="num">1</span>
+              <div>
+                <img src="https://images.unsplash.com/photo-1542438408-abb260104ef3?q=80&w=800&auto=format&fit=crop" alt="Auditório com luzes">
+                <h4>Evento global de inovação reúne líderes em SP</h4>
+              </div>
+            </article>
+            <article class="trend">
+              <span class="num">2</span>
+              <div>
+                <img src="https://images.unsplash.com/photo-1523246191919-33b4015e7143?q=80&w=800&auto=format&fit=crop" alt="Sala de aula moderna">
+                <h4>Nova proposta para ensino médio vai a consulta</h4>
+              </div>
+            </article>
+            <article class="trend">
+              <span class="num">3</span>
+              <div>
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="Robô segurando luz">
+                <h4>Ferramentas de IA ganham espaço no dia a dia</h4>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Temas</h3>
+          <div class="content tags">
+            <a class="tag" href="#tech">#tecnologia</a>
+            <a class="tag" href="#esportes">#esportes</a>
+            <a class="tag" href="#cultura">#cultura</a>
+            <a class="tag" href="#brasil">#brasil</a>
+            <a class="tag" href="#mundo">#mundo</a>
+            <a class="tag" href="#economia">#economia</a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Newsletter</h3>
+          <div class="content">
+            <p>Receba um resumo das manchetes toda manhã.</p>
+            <form onsubmit="return false">
+              <label class="hide-sr" for="email">Email</label>
+              <input id="email" type="email" placeholder="seu@email.com" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text)">
+              <button style="margin-top:10px;width:100%;padding:12px 14px;border:none;border-radius:12px;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:white;font-weight:700">Assinar</button>
+            </form>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <section>
+        <h3>NovaHora</h3>
+        <p>Jornalismo visual, veloz e responsável. Feito para ler bem no celular e no desktop.</p>
+      </section>
+      <section>
+        <h4>Redação</h4>
+        <a href="#">Quem somos</a><br>
+        <a href="#">Anuncie</a><br>
+        <a href="#">Política de privacidade</a>
+      </section>
+      <section>
+        <h4>Contato</h4>
+        <a href="mailto:contato@novahora.com">contato@Santacruz.com</a><br>
+        <a href="#">Envie uma pauta</a>
+      </section>
+    </div>
+  </footer>
+
+  <a class="floaty" href="#ultimas">↑ Voltar ao topo</a>
+</body>
+</html>
